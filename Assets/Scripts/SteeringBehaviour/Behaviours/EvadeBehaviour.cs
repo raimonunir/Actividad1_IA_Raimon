@@ -11,7 +11,19 @@ public class EvadeBehaviour : SteeringBehaviour
     [SerializeField, Min(0f)]
     private float predictionTime = 0.7f;
 
+    [SerializeField, Min(0f)]
+    private float lateralInfluence = 2f;
+
     private Vector3 predictedPosition;
+
+    private ArriveBehaviour arrive;
+
+    private int avoidanceSide;
+
+    private void Awake()
+    {
+        arrive = GetComponent<ArriveBehaviour>();
+    }
 
     public override bool TryGetDesiredVelocity(
         SteeringManager agent,
@@ -22,7 +34,10 @@ public class EvadeBehaviour : SteeringBehaviour
         strength = 0f;
 
         if (threat == null || threat == agent)
+        {
+            avoidanceSide = 0;
             return false;
+        }
 
         Vector3 offset =
             agent.transform.position -
@@ -33,14 +48,18 @@ public class EvadeBehaviour : SteeringBehaviour
         float distance = offset.magnitude;
 
         if (distance >= detectionRadius)
+        {
+            avoidanceSide = 0;
             return false;
+        }
 
         predictedPosition =
             threat.transform.position +
             threat.Velocity * predictionTime;
 
         Vector3 escapeDirection =
-            agent.transform.position - predictedPosition;
+            agent.transform.position -
+            predictedPosition;
 
         escapeDirection.y = 0f;
 
@@ -48,14 +67,67 @@ public class EvadeBehaviour : SteeringBehaviour
             escapeDirection = offset;
 
         if (escapeDirection.sqrMagnitude < 0.0001f)
-            escapeDirection = agent.transform.right;
+            escapeDirection = Vector3.right;
+
+        escapeDirection.Normalize();
+
+        // Avoid cancellation with Arrive.
+
+        if (arrive != null &&
+            arrive.isActiveAndEnabled &&
+            arrive.Target != null)
+        {
+            Vector3 goalDirection =
+                arrive.Target.position -
+                agent.transform.position;
+
+            goalDirection.y = 0f;
+
+            if (goalDirection.sqrMagnitude > 0.0001f)
+            {
+                goalDirection.Normalize();
+
+                float alignment = Vector3.Dot(
+                    escapeDirection,
+                    goalDirection
+                );
+
+                float conflict = Mathf.Clamp01(
+                    (-alignment - 0.3f) / 0.7f
+                );
+
+                if (conflict > 0f)
+                {
+                    Vector3 tangent = Vector3.Cross(
+                        Vector3.up,
+                        escapeDirection
+                    ).normalized;
+
+                    if (avoidanceSide == 0)
+                    {
+                        avoidanceSide = Vector3.Dot(
+                            tangent,
+                            goalDirection
+                        ) >= 0f ? 1 : -1;
+                    }
+
+                    escapeDirection = (
+                        escapeDirection +
+                        tangent *
+                        avoidanceSide *
+                        lateralInfluence *
+                        conflict
+                    ).normalized;
+                }
+            }
+        }
 
         strength = 1f - Mathf.Clamp01(
             distance / detectionRadius
         );
 
         desiredVelocity =
-            escapeDirection.normalized * agent.MaxSpeed;
+            escapeDirection * agent.MaxSpeed;
 
         return true;
     }

@@ -6,10 +6,10 @@ public class ArriveBehaviour : SteeringBehaviour
     private Transform target;
 
     [SerializeField, Min(0.01f)]
-    private float slowingRadius = 2f;
+    private float slowingRadius = 6.66f;
 
     [SerializeField, Min(0f)]
-    private float stoppingRadius = 0.1f;
+    private float stoppingRadius = 2.6f;
 
     public Transform Target
     {
