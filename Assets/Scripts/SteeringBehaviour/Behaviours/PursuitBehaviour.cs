@@ -3,6 +3,11 @@ using UnityEngine;
 public class PursuitBehaviour : SteeringBehaviour
 {
     [SerializeField]
+    private LayerMask targetLayers;
+
+    [SerializeField, Min(0.01f)]
+    private float detectionRadius = 30f;
+
     private SteeringManager target;
 
     [SerializeField, Min(0f)]
@@ -21,6 +26,12 @@ public class PursuitBehaviour : SteeringBehaviour
     {
         desiredVelocity = Vector3.zero;
         strength = 1f;
+
+        target = AgentPerception.FindNearest(
+            agent,
+            targetLayers,
+            detectionRadius
+        );
 
         if (target == null || target == agent)
             return false;

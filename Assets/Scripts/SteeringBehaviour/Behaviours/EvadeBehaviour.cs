@@ -3,6 +3,8 @@ using UnityEngine;
 public class EvadeBehaviour : SteeringBehaviour
 {
     [SerializeField]
+    private LayerMask threatLayers;
+
     private SteeringManager threat;
 
     [SerializeField, Min(0.01f)]
@@ -32,6 +34,19 @@ public class EvadeBehaviour : SteeringBehaviour
     {
         desiredVelocity = Vector3.zero;
         strength = 0f;
+
+        SteeringManager detectedThreat =
+        AgentPerception.FindNearest(
+            agent,
+            threatLayers,
+            detectionRadius
+        );
+
+        if (detectedThreat != threat)
+        {
+            avoidanceSide = 0;
+            threat = detectedThreat;
+        }
 
         if (threat == null || threat == agent)
         {
