@@ -225,7 +225,7 @@ Transform:
   m_GameObject: {fileID: 105810270}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5.0000095, z: 20}
+  m_LocalPosition: {x: 0, y: 1.56, z: 20}
   m_LocalScale: {x: 10, y: 10, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -781,6 +781,8 @@ GameObject:
   - component: {fileID: 1934426001}
   - component: {fileID: 1934426000}
   - component: {fileID: 1934425999}
+  - component: {fileID: 1934426003}
+  - component: {fileID: 1934426004}
   m_Layer: 0
   m_Name: Virus
   m_TagString: Untagged
@@ -875,12 +877,44 @@ Transform:
   m_GameObject: {fileID: 1934425998}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.4245, y: 0.252, z: 3.28}
+  m_LocalPosition: {x: 7.27, y: 0.252, z: 3.06}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1934426003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934425998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58792c5115625a1488e9805dc66f5bdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteeringManager
+  maxSpeed: 2.3
+  maxAcceleration: 6
+  rotationSpeed: 360
+  showDebug: 1
+--- !u!114 &1934426004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934425998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b914442a1b14f44bc7e11c7a3c3c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PursuitBehaviour
+  weight: 1
+  debugColor: {r: 0.94743156, g: 0, b: 1, a: 1}
+  target: {fileID: 2113478248}
+  predictionTime: 0.5
 --- !u!1 &1970701087
 GameObject:
   m_ObjectHideFlags: 0
@@ -1005,6 +1039,9 @@ GameObject:
   - component: {fileID: 2113478244}
   - component: {fileID: 2113478243}
   - component: {fileID: 2113478242}
+  - component: {fileID: 2113478248}
+  - component: {fileID: 2113478247}
+  - component: {fileID: 2113478246}
   m_Layer: 0
   m_Name: RedBloodCell
   m_TagString: Untagged
@@ -1105,6 +1142,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2113478246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113478241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bbc301c0409469498a0a08eae17fba5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvadeBehaviour
+  weight: 1
+  debugColor: {r: 1, g: 0, b: 0, a: 1}
+  threat: {fileID: 1934426003}
+  detectionRadius: 5
+  predictionTime: 0.7
+--- !u!114 &2113478247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113478241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1610a16101bc14da971e6690e0e145, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArriveBehaviour
+  weight: 1
+  debugColor: {r: 0, g: 1, b: 0.055310488, a: 1}
+  target: {fileID: 105810274}
+  slowingRadius: 6.66
+  stoppingRadius: 2.94
+--- !u!114 &2113478248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113478241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58792c5115625a1488e9805dc66f5bdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteeringManager
+  maxSpeed: 3
+  maxAcceleration: 8
+  rotationSpeed: 360
+  showDebug: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,16 +1,15 @@
 using UnityEngine;
 
-public class SteeringBehaviour : MonoBehaviour
+public abstract class SteeringBehaviour : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField, Min(0f)]
+    private float weight = 1f;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField]
+    private Color debugColor = Color.white;
+
+    public float Weight => weight;
+    public Color DebugColor => debugColor;
+
+    public abstract bool TryGetDesiredVelocity(SteeringManager agent, out Vector3 desiredVelocity, out float strength);
 }
