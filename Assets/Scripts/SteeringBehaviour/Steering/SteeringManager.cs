@@ -31,6 +31,15 @@ public class SteeringManager : MonoBehaviour
     {
         Vector3 desiredVelocity = CombineBehaviours();
 
+        if (showDebug)
+        {
+            Debug.DrawRay(
+                transform.position + Vector3.up * 0.15f,
+                desiredVelocity,
+                Color.white
+            );
+        }
+
         Velocity = Vector3.MoveTowards(
             Velocity,
             desiredVelocity,
